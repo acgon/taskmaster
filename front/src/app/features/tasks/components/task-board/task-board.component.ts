@@ -1,6 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { TASKS_MOCK } from '../../data/mocks/tasks.mock';
 import { TaskListComponent } from "../task-list/task-list.component";
+import { TaskService } from '../../../../core/services/task.service';
 
 @Component({
   selector: 'app-task-board',
@@ -10,4 +11,12 @@ import { TaskListComponent } from "../task-list/task-list.component";
 })
 export class TaskBoardComponent {
   tasks = TASKS_MOCK;
+
+  private readonly taskService = inject(TaskService);
+
+  ngOnInit() {
+    this.taskService.getTasks().subscribe(tasks => {
+      this.tasks = tasks;
+    });
+  }
 }
