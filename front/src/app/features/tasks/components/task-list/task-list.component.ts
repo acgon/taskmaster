@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { TaskComponent } from "../task/task.component";
 import { TaskStatus } from '../../data/models/task-status.type';
 import { TaskModel } from '../../data/models/task.model';
@@ -16,11 +16,13 @@ import { EditTaskComponent } from '../task/edit-task/edit-task.component';
 export class TaskListComponent {
   @Input() status!: TaskStatus;
   @Input() tasks: TaskModel[] = [];
+  @Output() delete = new EventEmitter<number>();
+  @Output() criar = new EventEmitter<TaskModel>();
 
   constructor(private dialog: MatDialog) {}
 
   apagarTarefa(id: number) {
-    this.tasks = this.tasks.filter(task => task.id !== id);
+    this.delete.emit(id);
   }
 
   onDrop(event: CdkDragDrop<TaskModel[]>) {
@@ -52,7 +54,7 @@ export class TaskListComponent {
     dialogRef.afterClosed().subscribe(result => {
       if (result.title) {
         setTimeout(() => {
-          this.tasks.push(novaTarefa);
+          this.criar.emit(novaTarefa);
         })
       }
     });

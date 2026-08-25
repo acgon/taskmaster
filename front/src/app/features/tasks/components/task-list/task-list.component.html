@@ -13,7 +13,7 @@
   
   @if (filteredTasks.length !== 0) {
     <ul>
-      @for (task of filteredTasks; track task.id) {
+      @for (task of tasks; track task.id) {
         <div cdkDrag [cdkDragData]="task">
           <app-task [task]="task" [last]="tasks.length" (delete)="apagarTarefa($event)"></app-task>
         </div>

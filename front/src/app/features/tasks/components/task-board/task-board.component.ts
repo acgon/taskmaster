@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, inject } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { TaskListComponent } from "../task-list/task-list.component";
 import { TaskService } from '../../../../core/services/task.service';
 import { TaskModel } from '../../data/models/task.model';
@@ -10,15 +10,28 @@ import { TaskModel } from '../../data/models/task.model';
   styleUrl: './task-board.component.scss',
 })
 export class TaskBoardComponent {
-  tasks: TaskModel[] = [];
+  tasks = signal<TaskModel[]>([]);
 
-  private readonly cdr = inject(ChangeDetectorRef);
+  todoTasks = computed(() => this.tasks().filter(task => task.status === 'todo'));
+  doingTasks = computed(() => this.tasks().filter(task => task.status === 'doing'));
+  doneTasks = computed(() => this.tasks().filter(task => task.status === 'done'));
+
   private readonly taskService = inject(TaskService);
 
   ngOnInit() {
     this.taskService.getTasks().subscribe(tasks => {
-      this.tasks = tasks;
-      this.cdr.detectChanges();
+      this.tasks.set(tasks);
+      console.dir(this.tasks());
     });
+  }
+
+  criarTarefa(novaTarefa: TaskModel) {
+    this.tasks.update(t => [
+      ...t, novaTarefa
+    ]);
+  }
+
+  apagarTarefa(id: number) {
+    this.tasks.update(t => (t.filter(task => task.id !== id)));
   }
 }
