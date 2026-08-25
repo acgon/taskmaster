@@ -38,7 +38,7 @@ export class TaskListComponent {
     tarefasMesmaColuna.forEach((t, index) => {t.order = index; });
   }
 
-  criarTarefa(status: TaskStatus) {
+  criarTarefa() {
     let novaTarefa: TaskModel = {
       id: this.tasks.length,
       title: 'Nova tarefa',
@@ -54,7 +54,7 @@ export class TaskListComponent {
     dialogRef.afterClosed().subscribe(result => {
       if (result.title) {
         setTimeout(() => {
-          this.criar.emit(novaTarefa);
+          this.criar.emit(result);
         })
       }
     });
