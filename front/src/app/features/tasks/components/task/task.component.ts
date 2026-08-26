@@ -13,14 +13,14 @@ import { EditTaskComponent } from './edit-task/edit-task.component';
 export class TaskComponent {
   @Input({ required: true }) task!: TaskModel;
   @Input() last!: number;
+  @Output() editar = new EventEmitter<TaskModel>();
+  @Output() avancar = new EventEmitter<number>();
   @Output() delete = new EventEmitter<number>();
 
   constructor(private dialog: MatDialog) {}
 
   avancarTarefa() {
-    if (this.task.status == 'todo') this.task.status = 'doing';
-    else if (this.task.status == 'doing') this.task.status = 'done';
-    this.task.order = this.last+1;
+    this.avancar.emit(this.task.id);
   }
 
   editarTarefa() {
@@ -31,9 +31,10 @@ export class TaskComponent {
 
     dialogRef.afterClosed().subscribe(result => {
       if (result) {
-        setTimeout(() => {
-          Object.assign(this.task, result);
-        })
+          this.editar.emit({
+            ...this.task,
+            ...result
+          });
       } 
     });
   }

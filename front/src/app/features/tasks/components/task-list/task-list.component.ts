@@ -16,8 +16,10 @@ import { EditTaskComponent } from '../task/edit-task/edit-task.component';
 export class TaskListComponent {
   @Input() status!: TaskStatus;
   @Input() tasks: TaskModel[] = [];
-  @Output() delete = new EventEmitter<number>();
   @Output() criar = new EventEmitter<TaskModel>();
+  @Output() editar = new EventEmitter<TaskModel>();
+  @Output() avancar = new EventEmitter<number>();
+  @Output() delete = new EventEmitter<number>();
 
   constructor(private dialog: MatDialog) {}
 
@@ -58,6 +60,14 @@ export class TaskListComponent {
         })
       }
     });
+  }
+
+  avancarTarefa(id: number) {
+    this.avancar.emit(id);
+  }
+
+  editarTarefa(task: TaskModel) {
+    this.editar.emit(task);
   }
 
   get titulo() {

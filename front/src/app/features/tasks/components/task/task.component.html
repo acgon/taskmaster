@@ -1,5 +1,9 @@
 <div class="task-card">
-  <span class="task-title">{{task.title}}</span>
+  <span class="task-title"> {{
+    task.title.length > 17 ? 
+    task.title.slice(0, 15) + '...' :
+    task.title
+    }} </span>
   <span class="task-description">{{task.description}}</span>
   <span class="task-actions">
     @if (task.status !== 'done') {

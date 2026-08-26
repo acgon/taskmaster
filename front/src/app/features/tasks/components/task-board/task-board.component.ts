@@ -31,6 +31,27 @@ export class TaskBoardComponent {
     ]);
   }
 
+  avancarTarefa(id: number) {
+    const task = this.tasks().find(t => t.id === id);
+    if (!task) {
+      alert("Ocorreu um erro.");
+      return;
+    }
+
+    const taskAvancar = { ...task };
+
+    if (taskAvancar.status == 'todo') taskAvancar.status = 'doing';
+    else if (taskAvancar.status == 'doing') taskAvancar.status = 'done';
+
+    this.editarTarefa(taskAvancar);
+  }
+
+  editarTarefa(editedTask: TaskModel) {
+    this.tasks.update(current => current.map(t => 
+      t.id === editedTask.id ? editedTask : t
+    ));
+  }
+
   apagarTarefa(id: number) {
     this.tasks.update(t => (t.filter(task => task.id !== id)));
   }
