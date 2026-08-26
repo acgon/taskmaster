@@ -29,15 +29,11 @@ export class TaskListComponent {
 
   onDrop(event: CdkDragDrop<TaskModel[]>) {
     const task = event.item.data;
+    const movingTask = { ...task };
 
-    task.status = this.status;
+    movingTask.status = this.status;
 
-    const tarefasMesmaColuna = this.filteredTasks;
-    const estadoAnterior = tarefasMesmaColuna.findIndex(t => t.id === task.id);
-    if (estadoAnterior > -1) tarefasMesmaColuna.splice(estadoAnterior, 1);
-    tarefasMesmaColuna.splice(event.currentIndex, 0, task);
-
-    tarefasMesmaColuna.forEach((t, index) => {t.order = index; });
+    this.editarTarefa(movingTask);
   }
 
   criarTarefa() {
@@ -76,11 +72,5 @@ export class TaskListComponent {
       case 'doing': return 'Fazendo';
       case 'done': return 'Feito';
     }
-  }
-
-  get filteredTasks() {
-    return this.tasks
-    .filter(task => task.status === this.status)
-    .sort((a, b) => a.order - b.order);
   }
 }

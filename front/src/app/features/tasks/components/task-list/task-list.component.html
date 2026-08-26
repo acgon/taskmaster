@@ -11,7 +11,7 @@
     </button>
   </span>
   
-  @if (filteredTasks.length !== 0) {
+  @if (tasks.length !== 0) {
     <ul>
       @for (task of tasks; track task.id) {
         <div cdkDrag [cdkDragData]="task">
